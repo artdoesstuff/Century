@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(Test_1)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 
 include(FetchContent)
 
@@ -23,7 +23,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(imgui)
 
-# Build ImGui as a static library (core + SDL2 & OpenGL3 backends)
+# Build ImGui as a static library
 add_library(imgui STATIC
         ${imgui_SOURCE_DIR}/imgui.cpp
         ${imgui_SOURCE_DIR}/imgui_draw.cpp
@@ -40,13 +40,13 @@ target_include_directories(imgui PUBLIC
 )
 target_link_libraries(imgui PUBLIC SDL2::SDL2)
 
-# Your executable
-add_executable(Test_1 main.cpp)
+add_executable(Test_1 src/main.cpp)
 target_include_directories(Test_1 PRIVATE
         ${imgui_SOURCE_DIR}
         ${imgui_SOURCE_DIR}/backends
         ${sdl2_SOURCE_DIR}/include
         ${sdl2_BINARY_DIR}/include-config-release
+        ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 add_custom_command(TARGET Test_1 POST_BUILD
